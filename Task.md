@@ -1,17 +1,16 @@
 # Задачи
-1. [Вынести write из методов в TextWriter](#section-id-1)
-2. [Вынести реализацию writeData в FileWriter](#section-id-2)
-3. [Добавить класс String](#section-id-3)
-4. [Добавить const char *String::constData()](#section-id-4)
-5. [Добавить в класс String операторы == и !=.](#section-id-5)
-6. [Добавить оператор вывода String в TextWriter.](#section-id-6)
-7. [Реализуйте BufferWriter](#section-id-7)
-8. [Исправляем кривую архитектуру.](#section-id-8)
-  1. [В чём проблема?](#section-id-8a)
-  2. [Задание](#section-id-8b)
-9. [Добавить в TextWriter setter/getter для устройства.](#section-id-9)
+1. [Вынести write из методов в TextWriter](#1-%D0%92%D1%8B%D0%BD%D0%B5%D1%81%D1%82%D0%B8-write-%D0%B8%D0%B7-%D0%BC%D0%B5%D1%82%D0%BE%D0%B4%D0%BE%D0%B2-%D0%B2-textwriter)
+2. [Вынести реализацию writeData в FileWriter](#2-%D0%92%D1%8B%D0%BD%D0%B5%D1%81%D1%82%D0%B8-%D1%80%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%8E-writedata-%D0%B2-filewriter)
+3. [Добавить класс String](#3-%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-string)
+4. [Добавить const char *String::constData()](#4-%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-const-char-stringconstdata)
+5. [Добавить в класс String операторы == и !=.](#5-%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D0%B2-%D0%BA%D0%BB%D0%B0%D1%81%D1%81-string-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80%D1%8B--%D0%B8-)
+6. [Добавить оператор вывода String в TextWriter.](#6-%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D0%BE%D0%BF%D0%B5%D1%80%D0%B0%D1%82%D0%BE%D1%80-%D0%B2%D1%8B%D0%B2%D0%BE%D0%B4%D0%B0-string-%D0%B2-textwriter)
+7. [Реализуйте BufferWriter](#7-%D0%A0%D0%B5%D0%B0%D0%BB%D0%B8%D0%B7%D1%83%D0%B9%D1%82%D0%B5-bufferwriter)
+8. [Исправляем кривую архитектуру.](#8-%D0%98%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BB%D1%8F%D0%B5%D0%BC-%D0%BA%D1%80%D0%B8%D0%B2%D1%83%D1%8E-%D0%B0%D1%80%D1%85%D0%B8%D1%82%D0%B5%D0%BA%D1%82%D1%83%D1%80%D1%83)
+  1. [В чём проблема?](#%D0%92-%D1%87%D1%91%D0%BC-%D0%BF%D1%80%D0%BE%D0%B1%D0%BB%D0%B5%D0%BC%D0%B0)
+  2. [Задание](#%D0%97%D0%B0%D0%B4%D0%B0%D0%BD%D0%B8%D0%B5)
+9. [Добавить в TextWriter setter/getter для устройства.](#9-%D0%94%D0%BE%D0%B1%D0%B0%D0%B2%D0%B8%D1%82%D1%8C-%D0%B2-textwriter-settergetter-%D0%B4%D0%BB%D1%8F-%D1%83%D1%81%D1%82%D1%80%D0%BE%D0%B9%D1%81%D1%82%D0%B2%D0%B0)
 
-<div id='section-id-0'/>
 ### 0) Перечитать код и исправить ошибки
 Их всего две.
 
@@ -19,7 +18,6 @@
 только в консоль, но и, например, в какой-то буфер, который мы сможем
 как-то использовать в дальнейшем.
 
-<div id='section-id-1'/>
 ### 1) Вынести write из методов в TextWriter
 Переписываем TextWriter так, чтобы вызов функции write был вынесен
 в отдельную функцию, вместе с такими деталями реализации, как данные о
@@ -28,7 +26,7 @@
 сделайте так, чтобы её нельзя было вызвать "снаружи", то есть не из
 класса, например, код ```cout.writeData(0, 0);``` должен вызывать ошибку
 компиляции.
-<div id='section-id-2'/>
+
 ### 2) Вынести реализацию writeData в FileWriter
 Из TextWriter выносим реализацию writeData() в новый класс
 FileWriter. Идея такая: в классе TextWriter у нас будет реализация
@@ -51,7 +49,6 @@ virtual void writeData(const void *data, int size) = 0;
 Класс TextWriter должен "забыть" о функции write и о номере потока
 handle. Это всё переходит в новый класс FileWriter.
 
-<div id='section-id-3'/>
 ### 3) Добавить класс String
 Реализуем класс String, в который в дальнейшем будем выводить всё,
 записанное TextWriter'ом в буфер.
@@ -85,19 +82,16 @@ index) (то же, что и [], но возвращает не ссылку, а
 - Для инициализации s1 и s2 нужно добавить конструктор String(const
 char *initStr).
 
-<div id='section-id-4'/>
 ### 4) Добавить ```const char *String::constData()```
 Для реализации вывода String в TextWriter предусмотрите в String
 публичный метод получения указателя на внутренний массив.
 - Сделайте внутренний массив совместимым со строками Си, то есть с
 нуль-терминированными const char *.
 
-<div id='section-id-5'/>
 ### 5) Добавить в класс String операторы == и !=.
 
 Понадобятся для проверки работы остальных методов.
 
-<div id='section-id-6'/>
 ### 6) Добавить оператор вывода String в TextWriter.
 Для проверки добавьте в main:
 
@@ -127,7 +121,6 @@ char *initStr).
     }
 ```
 
-<div id='section-id-7'/>
 ### 7) Реализуйте BufferWriter
 BufferWriter — второй подкласс TextWriter'a.
 
@@ -159,9 +152,7 @@ BufferWriter — второй подкласс TextWriter'a.
     }
 ```
 
-<div id='section-id-8'/>
 ### 8) Исправляем кривую "архитектуру".
-<div id='section-id-8a'/>
 #### В чём проблема?
 Если вы хорошо подумаете о реализации класса BinWriter, который
 будет записывать данные не в текстовом, а в двоичном, то есть
@@ -201,7 +192,6 @@ BufferBinWriter и FileBinWriter. То есть при таком подходе
 _обязательно_ переопределяемой. Для этого опять вместо реализации
 функции пишем, что она "равна нулю".
 
-<div id='section-id-8b'/>
 #### Задание
 - Измените реализацию класса TextWriter так, чтобы для записи он
 использовал переданный в конструктор указатель на устройство для
@@ -242,7 +232,6 @@ _обязательно_ переопределяемой. Для этого о�
          cout << "OK." << endl;
 ```
 
-<div id='section-id-9'/>
 ### 9) Добавить в TextWriter setter/getter для устройства.
 
 Реализуйте в TextWriter методы ```IODevice *device()``` и ```void setDevice(IODevice *device)```.
